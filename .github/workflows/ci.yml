@@ -16,8 +16,6 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            python: "3.9"
-          - os: ubuntu-latest
             python: "3.12"
           - os: macos-latest
             python: "3.12"
@@ -43,6 +41,30 @@ jobs:
         run: python scripts/validate_bot.py --self-test
       - name: run companion toolkit unit tests
         run: python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+
+  validate-py39:
+    name: validate (linux container, Python 3.9)
+    runs-on: ubuntu-latest
+    container: python:3.9
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: trust checkout directory inside container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: validate package and push commit history
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/validate_bot.py --check-git-authors
+      - name: validate merged tree and PR head commit identities
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/validate_bot.py --check-git-authors --git-range "${PR_BASE}..${PR_HEAD}"
+      - name: run validator negative self-tests
+        run: python3 scripts/validate_bot.py --self-test
+      - name: run companion toolkit unit tests
+        run: python3 -B -m unittest discover -s tools/tests -p "test_*.py" -v
 
   secrets:
     name: secrets scan (full git history)

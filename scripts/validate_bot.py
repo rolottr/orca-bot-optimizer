@@ -273,7 +273,7 @@ def _heading_anchors(path):
 
 
 def check_links(path, root, anchor_cache):
-    rel = os.path.relpath(path, root)
+    rel = os.path.relpath(path, root).replace("\\", "/")
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     text = re.sub(r"<!--.*?-->", "", re.sub(r"```.*?```", "", text, flags=re.S), flags=re.S)
