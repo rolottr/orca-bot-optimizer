@@ -6,7 +6,7 @@ A shareable [Orca](https://github.com/stablyai/orca) bot package for **BotOptimi
 
 Unlike machine-specific setups that hardcode local CLIs, model versions, or paths, **BotOptimizer discovers the agent CLIs and models configured in your own Orca installation on first run** (`orca agent installed` and `orca agent models`) and adapts its multi-model audit, meta-review, fix, and cross-family validation roster to whatever you actually have installed.
 
-> **Orca Share Link:** *(Pending — link will be added here once published via Orca Settings → Share.)*
+> **Orca Share Link (1-click install):** https://share.orca.dev/bots/share/7eb83ac634f14770b2c85db866013d8e
 
 ## What is included
 
@@ -54,9 +54,15 @@ The Orca bot package (`dev.orca.bot-sharing/bot.json`) includes a read-only **Da
 
 Every skill in `skills/*/SKILL.md` is self-contained and works immediately even when installed via an Orca share link alone (without cloning this repository). Shell examples in skills target POSIX shells (macOS, Linux, Git Bash, or WSL); on native Windows PowerShell, use `Get-FileHash -Algorithm SHA256` and `python`.
 
-### Option 1: Install via Orca Share Link
+### Option 1: Install via Orca Share Link (recommended)
 
-Once the Orca Cloud share link is published above, open Orca → **+** → **New bot** → **From a link…** and paste the share link.
+Open Orca → **+** → **New bot** → **From a link…** and paste:
+
+```text
+https://share.orca.dev/bots/share/7eb83ac634f14770b2c85db866013d8e
+```
+
+Orca installs `SOUL.md`, all 5 skills, and the paused **Daily bot improvement audit** schedule cleanly.
 
 ### Option 2: Import from a local clone (recommended for GitHub users)
 
