@@ -1,4 +1,4 @@
-![BotOptimizer: an Orca inspector mascot in glasses and a vest in front of a glowing diagnostic board with telemetry charts and cross-model review nodes, flanked by two small helper mascots](docs/assets/social-preview.jpg)
+![BotOptimizer: an Octopus Engineer mascot in brass goggles and a utility vest tuning sliders, wrenching a gear on a mini cube-bot, and inspecting a diagnostic checkmark card in front of a glowing telemetry board](docs/assets/social-preview.jpg)
 
 # BotOptimizer for Orca
 
